@@ -7,9 +7,9 @@ const SPOTS={
   endB:{rain:[0,0,72,34],sign:[3,0,12,29]}
 };
 const PATHS={
-  room:'assets/scene_204_face.png',hall:'assets/scene_204_window.png',bag:'assets/bag_base.png',
-  qiang:'assets/char_qiang.png',zhou:'assets/char_zhou.png',endA:'assets/ending_a.png',endB:'assets/ending_b.png',
-  me:'assets/char_me.png',abacus:'assets/char_abacus.png',hangover:'assets/char_hangover.png',dignity:'assets/char_dignity.png'
+  room:'assets/scene_204_face.webp',hall:'assets/scene_204_window.webp',bag:'assets/bag_base.webp',
+  qiang:'assets/char_qiang.webp',zhou:'assets/char_zhou.webp',endA:'assets/ending_a.webp',endB:'assets/ending_b.webp',
+  me:'assets/char_me.webp',abacus:'assets/char_abacus.webp',hangover:'assets/char_hangover.webp',dignity:'assets/char_dignity.webp'
 };
 // 七幅本地备用版画。使用固定随机序列，翻页与读档不会让纸上的线条跳动。
 const Prints=(()=>{
@@ -209,16 +209,14 @@ P('M67 183L123 137 477 130 531 177 523 437 495 468 104 469 74 433Z','#242723')+R
 P('M33 177l-5 240 32 55M540 138l24 22 11 156M97 505l411-5','none','#756249',2),600);
 return {room:face,hall:hallway,bag,qiang:portrait(qiang,'#b44730'),zhou:portrait(zhou,'#70837a'),endA:dawn,endB};
 })();
-// 首帧直接载入定稿，文件缺失时才切到备用画，避免旧脸闪现。
-const images={...PATHS};
-for(const name in PATHS){
-  const probe=new Image();
-  probe.onerror=()=>{
-    images[name]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(Prints[name]||Ink.portraits[name]);
-    document.querySelectorAll('img[data-art="'+name+'"]').forEach(el=>el.src=images[name]);
-  };
-  probe.src=PATHS[name];
-}
+// 只请求本页实际出现的插画。加载失败时为当前图片换上备用画。
+document.addEventListener('error',event=>{
+  const img=event.target;
+  const name=img.dataset?.art;
+  if(!name || img.getAttribute('src')!==PATHS[name])return;
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(Prints[name]||Ink.portraits[name]);
+},true);
 function art(name,alt,cls='',pose=0){
-  return '<img draggable="false" data-art="'+name+'" data-pose="'+pose+'" class="'+cls+'" alt="'+alt+'" src="'+images[name]+'">';
+  const priority=cls==='under'?'high':'auto';
+  return '<img draggable="false" fetchpriority="'+priority+'" data-art="'+name+'" data-pose="'+pose+'" class="'+cls+'" alt="'+alt+'" src="'+PATHS[name]+'">';
 }
