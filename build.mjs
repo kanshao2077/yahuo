@@ -2,9 +2,13 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const read = file => readFileSync(file, 'utf8')
+const style = file => read(file)
+  .replaceAll('../assets/', 'assets/')
+  .replace(/\.\.\/(previews\/[\w-]+\.webp)/g,
+    (_, image) => 'data:image/webp;base64,' + readFileSync(image).toString('base64'))
 const html = read('index.html')
   .replace(/<link rel="stylesheet" href="(css\/[\w.-]+)">/g,
-    (_, file) => '<style>' + read(file).replaceAll('../assets/', 'assets/') + '</style>')
+    (_, file) => '<style>' + style(file) + '</style>')
   .replace(/<script src="(js\/[\w.-]+)"><\/script>/g,
     (_, file) => '<script>' + read(file) + '</script>')
 
