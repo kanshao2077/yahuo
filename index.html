@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11181f">
+<title>哑火</title>
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/props.css">
+</head>
+<body>
+<div id="street" aria-hidden="true"></div>
+<div id="desk">
+  <header class="mast">
+    <h1><img src="assets/yahuo.svg" alt="哑火"></h1>
+    <nav id="tools" aria-label="游戏设置">
+      <button id="grade" class="extra" title="切换纸色" aria-label="切换纸色"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path fill="currentColor" d="M12 3.5v17a8.5 8.5 0 0 0 0-17"/></svg></button>
+      <button id="wide" class="extra" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+      <div class="tool-pair">
+        <button id="sound" title="开启雨声" aria-label="雨声" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 10Q2 8 4 8H6L10 4Q12 2 12 5V19Q12 22 10 20L6 16H4Q2 16 2 14Z"/><path class="off" d="m16 9 6 6m-6 0 6-6"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+        <button id="restart" aria-label="重新开始" title="重新开始"><svg viewBox="0 0 24 24"><path d="M4 8C8 0 21 2 21 12a8.5 8.5 0 0 1-17 1M4 3v5h5"/></svg></button>
+      </div>
+    </nav>
+  </header>
+  <main id="book">
+    <section class="left" aria-label="左页 · 场景"><div id="stage"></div></section>
+    <section class="right" aria-label="右页 · 夜班记录">
+      <header class="folio"><time id="clock"></time>
+        <span id="act"></span>
+      </header>
+      <article id="log" tabindex="0" aria-live="polite"></article>
+      <nav id="badges" aria-label="已发现的物证"></nav>
+      <footer><span id="saveNotice" role="status"></span><div id="actions"></div></footer>
+    </section>
+  </main>
+  <div id="tip" role="status"></div>
+</div>
+<dialog id="inspect" aria-labelledby="docTitle"><div id="sheet"></div></dialog>
+<dialog id="debug" aria-label="编剧调试"><div class="ticket"><header class="row slip-head"><strong>编剧调试</strong><button data-cmd="dismiss">关闭 ×</button></header><div id="jumps"></div><pre id="flags"></pre></div></dialog>
+<script src="js/story_data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/ink.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/bag_interact.js"></script>
+<script src="js/print.js"></script>
+<script src="js/engine.js"></script>
+</body>
+</html>
